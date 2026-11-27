@@ -13,6 +13,8 @@ export interface Media {
   src?: string;
   /** Still image shown before a video starts playing. */
   poster?: string;
+  /** Text shown on the placeholder while `src` is empty. Defaults to "Coming soon". */
+  note?: string;
 }
 
 /** "phone" is tall like an app screen; "wide" is landscape like a website. */
@@ -26,15 +28,16 @@ export function mediaBlock(
 ): HTMLElement {
   const shapeClass = `media--${shape}`;
   if (!media.src) {
+    const note = media.note ?? "Coming soon";
     return h(
       "div",
       {
         class: `media-placeholder ${shapeClass}`,
         role: "img",
-        "aria-label": `${media.label} coming soon`,
+        "aria-label": `${media.label}: ${note}`,
       },
       options.showLabel ? h("span", { class: "media-placeholder__label" }, media.label) : null,
-      h("span", { class: "media-placeholder__note" }, "Coming soon"),
+      h("span", { class: "media-placeholder__note" }, note),
     );
   }
   if (kind === "video") {
